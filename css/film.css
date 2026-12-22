@@ -1,0 +1,34 @@
+@font-face { font-family: 'Instrument Serif'; src: url(../fonts/InstrumentSerif-Regular.ttf); font-display: block; }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../fonts/InterTight-400.ttf); font-display: block; }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../fonts/InterTight-600.ttf); font-display: block; }
+:root { --ink: #FFF3EA; --deep: #2C020A; --glass: rgba(70, 8, 18, .46); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #6E0F17; color: var(--ink); font: 400 15px/1.5 'Inter Tight', system-ui, sans-serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; touch-action: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#gl { cursor: grab; } #gl:active { cursor: grabbing; } #ink { pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px max(20px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; }
+button { font: 600 14px/1 'Inter Tight', system-ui, sans-serif; color: var(--ink); background: var(--glass); border: 1px solid rgba(255, 243, 234, .28); border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; white-space: nowrap; transition: background .15s; }
+button:hover { background: rgba(110, 16, 30, .72); } button:active { transform: translateY(1px); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#play { width: 44px; min-height: 44px; padding: 0; flex: none; display: grid; place-items: center; } #play svg { width: 22px; height: 22px; fill: currentColor; }
+#sound, #names { min-width: 96px; }
+#track { position: relative; flex: 1; height: 44px; min-width: 120px; }
+#seek { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+#seek::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(255, 243, 234, .32) var(--p, 0%)); }
+#seek::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(255, 243, 234, .32) var(--p, 0%)); }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%; background: var(--ink); border: 0; }
+#seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 0; }
+#marks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; pointer-events: none; }
+#marks button { position: absolute; transform: translate(-50%, -50%); width: 26px; min-height: 34px; padding: 0; border: 0; background: none; pointer-events: auto; }
+#marks button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 2px; height: 13px; border-radius: 1px; transform: translate(-50%, -50%); background: var(--ink); opacity: .75; transition: height .15s; }
+#marks button:hover::before, #marks button:focus-visible::before { height: 22px; opacity: 1; }
+#marks span { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); background: var(--deep); padding: 7px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .12s; font-weight: 400; }
+#marks button:hover span, #marks button:focus-visible span { opacity: 1; }
+#marks button:first-child span { left: 0; transform: none; } #marks button:last-child span { left: auto; right: 0; transform: none; }
+#facts { position: absolute; right: 20px; bottom: 84px; width: min(440px, calc(100% - 40px)); max-height: calc(100% - 110px); overflow: auto; background: rgba(48, 4, 12, .93); border-radius: 16px; padding: 22px 24px; }
+#facts h2 { font: 400 26px/1.15 'Instrument Serif', serif; margin: 0 84px 12px 0; text-wrap: balance; } #facts p + p { margin-top: 10px; } #closeFacts { position: absolute; right: 16px; top: 16px; min-height: 36px; }
+#note { position: absolute; inset: 0; display: grid; place-items: center; font: 400 26px 'Instrument Serif', serif; background: #6E0F17; transition: opacity .6s; padding: 24px; text-align: center; } #note.gone { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { #bar { flex-wrap: wrap; justify-content: center; gap: 8px; padding-left: 16px; padding-right: 16px; } #track { order: -1; flex: 1 0 calc(100% - 60px); } #play { order: -2; } #marks span { display: none; } #facts { right: 16px; left: 16px; width: auto; bottom: 140px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
